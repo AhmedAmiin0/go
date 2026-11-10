@@ -8,6 +8,7 @@ import (
 	"github.com/laravel/go-framework/inertia"
 	"github.com/laravel/go-framework/web"
 
+	"app/database/migrations"
 	"app/routes"
 )
 
@@ -18,7 +19,8 @@ func Options() laravel.Options {
 			API:    routes.API,
 			Health: "/up",
 		},
-		Drivers: []db.Driver{postgres.Driver},
+		Drivers:    []db.Driver{postgres.Driver},
+		Migrations: migrations.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
