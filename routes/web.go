@@ -1,4 +1,3 @@
-// Package routes registers the application's routes.
 package routes
 
 import (
@@ -10,12 +9,9 @@ import (
 	"app/handlers/welcome"
 )
 
-// Web registers the routes that browsers visit. They have sessions,
-// encrypted cookies, and CSRF protection.
 func Web(route *routing.Router) {
-	route.Get("/", welcome.Show).Name("welcome")
+	route.Get("/", welcome.Show)
 
-	// Unknown pages run the web middleware, so they render as the Error page.
 	route.Fallback(func(*web.Request) (*web.Response, error) {
 		return nil, web.Abort(http.StatusNotFound)
 	})

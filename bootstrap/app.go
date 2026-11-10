@@ -1,5 +1,3 @@
-// Package bootstrap describes the application: its routes, middleware, and
-// error handling.
 package bootstrap
 
 import (
@@ -11,8 +9,6 @@ import (
 	"app/routes"
 )
 
-// Options returns the options that main runs the application with and
-// tests build it from.
 func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
@@ -29,7 +25,6 @@ func Options() laravel.Options {
 	}
 }
 
-// share returns the props every Inertia page receives.
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{"name": r.Config().App.Name}, nil
 }

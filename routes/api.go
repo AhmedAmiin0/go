@@ -6,7 +6,6 @@ import (
 	"github.com/laravel/go-framework/web"
 )
 
-// API registers the stateless routes, which answer under /api.
 func API(route *routing.Router) {
 	route.Get("/version", version)
 }

@@ -2,7 +2,6 @@ module app
 
 go 1.27
 
-// npm installs packages that ship Go code of their own.
 ignore ./node_modules
 
 require github.com/laravel/go-framework v0.1.0
