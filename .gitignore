@@ -1,0 +1,5 @@
+# The binary `go build` writes
+/app
+
+# Local environment
+.env

@@ -1,0 +1,42 @@
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+
+## About Laravel
+
+Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from.
+
+Laravel handles the work that most web applications share, such as:
+
+- [Routing](../go-framework/docs/routing.md) to handlers that return a response or an error, with [middleware](../go-framework/docs/middleware.md) for routes and groups.
+- [Requests](../go-framework/docs/requests.md) that read a query string, a form, a JSON body, and uploaded files through one set of methods.
+- [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
+- [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.
+- [Error pages](../go-framework/docs/errors.md) and [structured logs](../go-framework/docs/logging.md) with a request ID on every line.
+- A [test client](../go-framework/docs/testing.md) that sends requests through your whole application without a server.
+
+Laravel is built on Go's `net/http` package, so the handlers and middleware that other Go libraries provide work in your application.
+
+## Getting started
+
+Install Go 1.27 or later. For now, the skeleton depends on the framework through a sibling path. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together, then run these commands from this directory:
+
+```bash
+cp .env.example .env
+go run . key:generate
+go run .
+```
+
+Your application is now running at `http://127.0.0.1:8000`. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
+
+Run the tests with Go's test runner:
+
+```bash
+go test ./...
+```
+
+## Learning Laravel
+
+The [Laravel documentation](../go-framework/docs/README.md) covers each part of the framework, with examples from real applications. If you're new to Laravel, start with [Installation](../go-framework/docs/installation.md) and [Directory structure](../go-framework/docs/structure.md), then build your first pages with [Routing](../go-framework/docs/routing.md) and [Handlers](../go-framework/docs/handlers.md).
+
+## Contributing
+
+Thank you for considering contributing to Laravel! You can find the contribution guide in the [Laravel documentation](https://laravel.com/docs/contributions).
