@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server alongside your application, and restarts your application when a `.go` file changes. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
+`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server alongside your application, and restarts your application when a `.go` file or `.env` changes. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
 
 Run the tests with Go's test runner:
 
