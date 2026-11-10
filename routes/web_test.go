@@ -3,6 +3,7 @@ package routes_test
 import (
 	"testing"
 
+	laravel "github.com/laravel/go-framework"
 	"github.com/laravel/go-framework/laraveltest"
 
 	"app/bootstrap"
@@ -11,11 +12,11 @@ import (
 func TestTheWelcomePageRenders(t *testing.T) {
 	client := laraveltest.New(t, bootstrap.Options())
 
-	client.Get("/").AssertOK().AssertSee("Let's get started")
+	client.Get("/").AssertOK().AssertInertia("Welcome").AssertProp("laravelVersion", laravel.Version)
 }
 
 func TestUnknownPagesAreNotFound(t *testing.T) {
 	client := laraveltest.New(t, bootstrap.Options())
 
-	client.Get("/missing").AssertNotFound()
+	client.Get("/missing").AssertNotFound().AssertInertia("Error").AssertProp("status", 404)
 }

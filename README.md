@@ -2,7 +2,7 @@
 
 ## About Laravel
 
-Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from.
+Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from, set up with [Inertia](../go-framework/docs/inertia.md), React, TypeScript, Tailwind, and [Vite Plus](https://viteplus.dev/).
 
 Laravel handles the work that most web applications share, such as:
 
@@ -11,21 +11,23 @@ Laravel handles the work that most web applications share, such as:
 - [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
 - [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.
 - [Error pages](../go-framework/docs/errors.md) and [structured logs](../go-framework/docs/logging.md) with a request ID on every line.
+- [Validation](../go-framework/docs/validation.md) with Laravel's rules and messages, and [Inertia pages](../go-framework/docs/inertia.md) with server-side rendering.
 - A [test client](../go-framework/docs/testing.md) that sends requests through your whole application without a server.
 
 Laravel is built on Go's `net/http` package, so the handlers and middleware that other Go libraries provide work in your application.
 
 ## Getting started
 
-Install Go 1.27 or later. For now, the skeleton depends on the framework through a sibling path. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together, then run these commands from this directory:
+Install Go 1.27 or later and Node.js 22.18 or later. For now, the skeleton depends on the framework through a sibling path. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together, then run these commands from this directory:
 
 ```bash
 cp .env.example .env
 go run . key:generate
-go run .
+npm install
+npm run dev
 ```
 
-Your application is now running at `http://127.0.0.1:8000`. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
+Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server alongside your application, and restarts your application when a `.go` file changes. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
 
 Run the tests with Go's test runner:
 

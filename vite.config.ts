@@ -1,0 +1,34 @@
+import inertia from '@inertiajs/vite';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig, lazyPlugins } from 'vite-plus';
+
+export default defineConfig({
+    lint: {
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**'],
+        options: { denyWarnings: true, typeAware: true, typeCheck: true },
+    },
+    fmt: {
+        printWidth: 120,
+        tabWidth: 4,
+        singleQuote: true,
+        ignorePatterns: ['**/*.md', 'resources/views/**'],
+    },
+    plugins: lazyPlugins(() => [
+        laravel({
+            input: 'resources/js/app.tsx',
+            refresh: ['resources/views/**'],
+            // The Go server uses HTTP by default.
+            detectTls: false,
+        }),
+        inertia(),
+        react(),
+        tailwindcss(),
+    ]),
+    server: {
+        host: 'localhost',
+        // The app writes to storage/, which isn't part of the frontend.
+        watch: { ignored: ['**/storage/**'] },
+    },
+});
