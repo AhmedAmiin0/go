@@ -9,7 +9,7 @@
 
         {{viteReactRefresh}}
         {{vite "resources/js/app.tsx" (printf "resources/js/pages/%s.tsx" .page.component)}}
-        {{.inertiaHead}}
+        {{if .inertiaHead}}{{.inertiaHead}}{{else}}<title>{{.page.props.name}}</title>{{end}}
     </head>
     <body class="antialiased">
         {{.inertia}}
