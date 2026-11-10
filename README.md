@@ -6,7 +6,7 @@ Laravel for Go is a web application framework. Every web application needs routi
 
 Laravel handles the work that most web applications share, such as:
 
-- [Routing](../go-framework/docs/routing.md) to handlers that return a response or an error, with [middleware](../go-framework/docs/middleware.md) for routes and groups.
+- [Routing](../go-framework/docs/routing.md) to handlers that return a response, with [middleware](../go-framework/docs/middleware.md) for routes and groups.
 - [Requests](../go-framework/docs/requests.md) that read a query string, a form, a JSON body, and uploaded files through one set of methods.
 - [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
 - [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.

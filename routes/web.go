@@ -12,7 +12,7 @@ import (
 func Web(route *routing.Router) {
 	route.Get("/", welcome.Show)
 
-	route.Fallback(func(*web.Request) (*web.Response, error) {
-		return nil, web.Abort(http.StatusNotFound)
+	route.Fallback(func(*web.Request) *web.Response {
+		return web.Abort(http.StatusNotFound)
 	})
 }

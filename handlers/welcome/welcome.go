@@ -6,6 +6,6 @@ import (
 	"github.com/laravel/go-framework/web"
 )
 
-func Show(r *web.Request) (*web.Response, error) {
-	return inertia.Render("Welcome", inertia.Props{"laravelVersion": laravel.Version}), nil
+func Show(r *web.Request) *web.Response {
+	return inertia.Render("Welcome", inertia.Props{"laravelVersion": laravel.Version})
 }

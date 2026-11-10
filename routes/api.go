@@ -10,6 +10,6 @@ func API(route *routing.Router) {
 	route.Get("/version", version)
 }
 
-func version(*web.Request) (*web.Response, error) {
-	return web.JSON(map[string]string{"laravel": laravel.Version}), nil
+func version(*web.Request) *web.Response {
+	return web.JSON(map[string]string{"laravel": laravel.Version})
 }
