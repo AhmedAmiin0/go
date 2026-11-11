@@ -11,7 +11,7 @@ Laravel handles the work that most web applications share, such as:
 - [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
 - [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.
 - [Error pages](../go-framework/docs/errors.md) and [structured logs](../go-framework/docs/logging.md) with a request ID on every line.
-- A [database layer](../go-framework/docs/database.md) with a [query builder](../go-framework/docs/queries.md), [models](../go-framework/docs/models.md), and [migrations](../go-framework/docs/migrations.md), plus a [cache](../go-framework/docs/cache.md) and [rate limiting](../go-framework/docs/rate-limiting.md).
+- A [database layer](../go-framework/docs/database.md) with a [query builder](../go-framework/docs/queries.md), [models](../go-framework/docs/models.md), [migrations](../go-framework/docs/migrations.md), and [seeders](../go-framework/docs/seeding.md), plus a [cache](../go-framework/docs/cache.md) and [rate limiting](../go-framework/docs/rate-limiting.md).
 - [Validation](../go-framework/docs/validation.md) with Laravel's rules and messages, and [Inertia pages](../go-framework/docs/inertia.md) with server-side rendering.
 - A [test client](../go-framework/docs/testing.md) that sends requests through your whole application without a server.
 
