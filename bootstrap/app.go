@@ -9,6 +9,7 @@ import (
 	"github.com/laravel/go-framework/web"
 
 	"app/database/migrations"
+	"app/resources/views"
 	"app/routes"
 )
 
@@ -23,6 +24,7 @@ func Options() laravel.Options {
 		Migrations: migrations.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(inertia.Middleware{
+				RootView:  views.App,
 				Share:     share,
 				ErrorPage: "Error",
 			})

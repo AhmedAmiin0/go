@@ -2,8 +2,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"npm run dev:server\" \"npm run dev:vite\"",
-        "dev:server": "nodemon --watch . --watch .env --ignore node_modules --ignore storage --ignore resources --ext go,mod,sum,env --delay 300ms --signal SIGTERM --exec \"go run .\"",
+        "dev": "concurrently --kill-others --names server,templ,vite --prefix-colors blue,green,magenta \"npm run dev:server\" \"npm run dev:templ\" \"npm run dev:vite\"",
+        "dev:server": "nodemon --watch . --watch .env --ignore node_modules --ignore storage --ignore resources/js --ignore resources/css --ext go,mod,sum,env --delay 300ms --signal SIGTERM --exec \"TEMPL_DEV_MODE=true go run .\"",
+        "dev:templ": "go tool templ generate --watch",
         "dev:vite": "vp dev",
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
