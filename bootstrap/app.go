@@ -8,6 +8,7 @@ import (
 	"github.com/laravel/go-framework/inertia"
 	"github.com/laravel/go-framework/web"
 
+	"app/commands"
 	"app/database/migrations"
 	"app/database/seeders"
 	"app/resources/views"
@@ -24,6 +25,7 @@ func Options() laravel.Options {
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
 		Seeders:    seeders.All,
+		Commands:   commands.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(inertia.Middleware{
 				RootView:  views.App,
