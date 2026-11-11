@@ -3,4 +3,6 @@
 // which regenerates them as you save.
 package views
 
-//go:generate go tool templ generate
+// Views generate from the project's root, as npm run dev does, so both
+// write the same files.
+//go:generate go tool templ generate -path ../..
