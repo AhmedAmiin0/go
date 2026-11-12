@@ -1,0 +1,22 @@
+package factories
+
+import (
+	"time"
+
+	"github.com/laravel/go-framework/factory"
+
+	"app/models"
+)
+
+var User = factory.New(func(fake *factory.Faker) models.User {
+	return models.User{
+		Name:            fake.Name(),
+		Email:           fake.Unique().Email(),
+		EmailVerifiedAt: new(time.Now()),
+		Password:        fake.Password(),
+	}
+})
+
+func Unverified(user *models.User) {
+	user.EmailVerifiedAt = nil
+}

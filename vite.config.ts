@@ -18,9 +18,7 @@ export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
             input: 'resources/js/app.tsx',
-            // Laravel reloads the page itself when a view changes.
             refresh: false,
-            // The Go server uses HTTP by default.
             detectTls: false,
         }),
         inertia(),
@@ -29,7 +27,6 @@ export default defineConfig({
     ]),
     server: {
         host: 'localhost',
-        // The app writes to storage/, which isn't part of the frontend.
         watch: { ignored: ['**/storage/**'] },
     },
 });
