@@ -13,6 +13,7 @@ import (
 	"app/database/migrations"
 	"app/database/seeders"
 	"app/features"
+	"app/jobs"
 	"app/listeners"
 	"app/models"
 	"app/resources/views"
@@ -33,6 +34,7 @@ func Options() laravel.Options {
 		Commands:   commands.All,
 		Listeners:  listeners.All,
 		Features:   features.All,
+		Jobs:       jobs.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(inertia.Middleware{

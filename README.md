@@ -11,7 +11,7 @@ Laravel handles the work that most web applications share, such as:
 - [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
 - [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.
 - [Error pages](../go-framework/docs/errors.md) and [structured logs](../go-framework/docs/logging.md) with a request ID on every line.
-- A [database layer](../go-framework/docs/database.md) with a [query builder](../go-framework/docs/queries.md), [models](../go-framework/docs/models.md), [migrations](../go-framework/docs/migrations.md), and [seeders](../go-framework/docs/seeding.md), plus a [cache](../go-framework/docs/cache.md) and [rate limiting](../go-framework/docs/rate-limiting.md).
+- A [database layer](../go-framework/docs/database.md) with a [query builder](../go-framework/docs/queries.md), [models](../go-framework/docs/models.md), [migrations](../go-framework/docs/migrations.md), and [seeders](../go-framework/docs/seeding.md), plus a [cache](../go-framework/docs/cache.md), [rate limiting](../go-framework/docs/rate-limiting.md), and [queues](../go-framework/docs/queues.md).
 - [Validation](../go-framework/docs/validation.md) with Laravel's rules and messages, and [Inertia pages](../go-framework/docs/inertia.md) with server-side rendering.
 - A [test client](../go-framework/docs/testing.md) that sends requests through your whole application without a server.
 
@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. The application uses PostgreSQL: `migrate` creates the `laravel` database that `DATABASE_URL` names, if you agree, and runs the migrations in `database/migrations`. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server alongside your application, restarts your application when a `.go` file or `.env` changes, regenerates your [views](../go-framework/docs/views.md) in `resources/views` as you save them, and reloads the page in your browser. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
+`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. The application uses PostgreSQL: `migrate` creates the `laravel` database that `DATABASE_URL` names, if you agree, and runs the migrations in `database/migrations`. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server and a [queue worker](../go-framework/docs/queues.md#running-the-worker) alongside your application, restarts both when a `.go` file or `.env` changes, regenerates your [views](../go-framework/docs/views.md) in `resources/views` as you save them, and reloads the page in your browser. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
 
 Run the tests with Go's test runner. Tests that use the database run against copies of a test database, `laravel_test_1`, `laravel_test_2`, and so on, which they create when they're missing and rebuild from your migrations on each run:
 
