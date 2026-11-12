@@ -11,6 +11,7 @@ import (
 	"app/commands"
 	"app/database/migrations"
 	"app/database/seeders"
+	"app/listeners"
 	"app/resources/views"
 	"app/routes"
 )
@@ -26,6 +27,7 @@ func Options() laravel.Options {
 		Migrations: migrations.All,
 		Seeders:    seeders.All,
 		Commands:   commands.All,
+		Listeners:  listeners.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(inertia.Middleware{
 				RootView:  views.App,
