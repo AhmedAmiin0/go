@@ -18,10 +18,12 @@ import (
 	"app/models"
 	"app/resources/views"
 	"app/routes"
+	"app/services"
 )
 
-func Options() laravel.Options {
+func Options(s services.Services) laravel.Options {
 	return laravel.Options{
+		Services: &s,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
