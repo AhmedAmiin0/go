@@ -86,7 +86,6 @@ export default function Welcome({ laravelVersion }: Props) {
 function Step({ children, last = false }: { children: ReactNode; last?: boolean }) {
     return (
         <li className="relative flex items-start gap-3 py-1.5 leading-5">
-            {/* Runs from this step's dot to the next one's, however many lines the step wraps to. */}
             {!last && <span className="absolute top-[16px] left-[7px] h-full w-px bg-[#1b1b18]/10" />}
             <span className="relative mt-[2.5px] flex size-[15px] shrink-0 items-center justify-center rounded-full border border-[#1b1b18]/10 bg-white shadow-[0_1px_2px_rgba(27,27,24,0.06)]">
                 <span className="size-[5px] rounded-full bg-[#1b1b18]/15" />
