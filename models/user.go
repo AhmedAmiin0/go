@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/laravel/go-framework/feature"
+	"github.com/laravel/go-framework/mail"
 )
 
 // User is a person with an account in the application.
@@ -22,4 +23,10 @@ type User struct {
 // FeatureScope is the key that feature flags store the user's values under.
 func (u *User) FeatureScope() string {
 	return feature.KeyOf("User", u.ID)
+}
+
+// MailAddress returns the address that email to the user goes to, so a
+// user is a mail recipient, as in r.Mailer().To(user).
+func (u User) MailAddress() mail.Address {
+	return mail.Address{Name: u.Name, Email: u.Email}
 }
