@@ -20,9 +20,10 @@ import (
 func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
-			Web:    routes.Web,
-			API:    routes.API,
-			Health: "/up",
+			Web:      routes.Web,
+			API:      routes.API,
+			Channels: routes.Channels,
+			Health:   "/up",
 		},
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
