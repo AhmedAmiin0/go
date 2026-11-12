@@ -47,5 +47,8 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
-	return inertia.Props{"name": r.Config().App.Name}, nil
+	return inertia.Props{
+		"name":      r.Config().App.Name,
+		"auth.user": r.User[models.User](),
+	}, nil
 }
