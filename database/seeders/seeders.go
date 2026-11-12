@@ -1,5 +1,5 @@
 package seeders
 
-import "github.com/laravel/go-framework/db"
+import laravel "github.com/laravel/go-framework"
 
-var All = []db.Seeder{}
+var All = []laravel.Seeder{}
