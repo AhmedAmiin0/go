@@ -14,7 +14,11 @@ import (
 func TestUsersCanBeCreated(t *testing.T) {
 	client := laraveltest.New(t, bootstrap.Options(), laraveltest.RefreshDatabase)
 
-	user := models.User{Name: "Taylor", Email: "taylor@laravel.com", Password: "secret"}
+	hashed, err := client.App().Hasher().Make("secret")
+	if err != nil {
+		t.Fatal(err)
+	}
+	user := models.User{Name: "Taylor", Email: "taylor@laravel.com", Password: hashed}
 	if err := model.Create(t.Context(), client.DB(), &user); err != nil {
 		t.Fatal(err)
 	}

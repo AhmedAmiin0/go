@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	laravel "github.com/laravel/go-framework"
+	"github.com/laravel/go-framework/auth"
 	"github.com/laravel/go-framework/config"
 	"github.com/laravel/go-framework/db"
 	"github.com/laravel/go-framework/db/postgres"
@@ -13,6 +14,7 @@ import (
 	"app/database/seeders"
 	"app/features"
 	"app/listeners"
+	"app/models"
 	"app/resources/views"
 	"app/routes"
 )
@@ -32,6 +34,7 @@ func Options() laravel.Options {
 		Listeners:  listeners.All,
 		Features:   features.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(inertia.Middleware{
 				RootView:  views.App,
 				Share:     share,
