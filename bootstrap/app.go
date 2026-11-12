@@ -32,6 +32,7 @@ func Options() laravel.Options {
 		Migrations: migrations.All,
 		Seeders:    seeders.All,
 		Commands:   commands.All,
+		Schedule:   commands.Schedule,
 		Listeners:  listeners.All,
 		Features:   features.All,
 		Jobs:       jobs.All,
