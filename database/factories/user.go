@@ -10,15 +10,15 @@ import (
 	"app/models"
 )
 
-// User returns a verified user whose password is "password".
-func User(fake *factory.Faker) models.User {
+// User makes a verified user whose password is "password".
+var User = factory.New(func(fake *factory.Faker) models.User {
 	return models.User{
 		Name:            fake.Name(),
 		Email:           fake.Unique().Email(),
 		EmailVerifiedAt: new(time.Now()),
 		Password:        fake.Password(),
 	}
-}
+})
 
 // Unverified makes the user's email address unverified.
 func Unverified(user *models.User) {
