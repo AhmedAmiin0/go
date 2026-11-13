@@ -1,9 +1,10 @@
 package commands
 
 import (
-	laravel "github.com/laravel/go-framework"
+	"context"
+
 	"github.com/laravel/go-framework/schedule"
 )
 
-func Schedule(s *schedule.Schedule, app *laravel.App) {
+func Schedule(ctx context.Context, s *schedule.Schedule) {
 }
