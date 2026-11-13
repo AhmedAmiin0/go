@@ -4,13 +4,12 @@ import (
 	"testing"
 
 	laravel "github.com/laravel/go-framework"
-	"github.com/laravel/go-framework/laraveltest"
 
-	"app/bootstrap"
+	"app/tests"
 )
 
 func TestTheVersionIsReported(t *testing.T) {
-	client := laraveltest.New(t, bootstrap.Options())
+	client := tests.New(t)
 
 	client.Get("/api/version").AssertOK().AssertJSON(map[string]string{"laravel": laravel.Version})
 }
