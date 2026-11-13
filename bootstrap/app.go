@@ -21,9 +21,9 @@ import (
 	"app/services"
 )
 
-func Options(s services.Services) laravel.Options {
+func Options() laravel.Options {
 	return laravel.Options{
-		Services: &s,
+		Services: laravel.BuildServices(services.New),
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
