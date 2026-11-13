@@ -53,9 +53,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
                         <p className="mt-6 flex items-center gap-3 text-xs text-[#706f6c]">
                             Laravel for Go v{laravelVersion}
-                            <ExternalLink href="https://github.com/laravel/go-framework">
-                                View on GitHub
-                            </ExternalLink>
+                            <ExternalLink href="https://github.com/laravel/go-framework">View on GitHub</ExternalLink>
                         </p>
                     </div>
 
