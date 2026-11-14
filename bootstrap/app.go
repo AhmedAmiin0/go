@@ -16,7 +16,7 @@ import (
 	"app/jobs"
 	"app/listeners"
 	"app/models"
-	"app/resources/views"
+	"app/resources"
 	"app/routes"
 	"app/services"
 )
@@ -24,6 +24,7 @@ import (
 func Options() laravel.Options {
 	return laravel.Options{
 		Services: laravel.BuildServices(services.New),
+		Views:    resources.Views,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
@@ -41,7 +42,6 @@ func Options() laravel.Options {
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(inertia.Middleware{
-				RootView:  views.App,
 				Share:     share,
 				ErrorPage: "Error",
 			})
