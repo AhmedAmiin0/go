@@ -3,11 +3,11 @@ package migrations
 import (
 	"context"
 
-	"github.com/laravel/go-framework/db"
+	"github.com/laravel/go-framework/schema"
 )
 
 func createUsersTable(ctx context.Context) error {
-	err := db.Schema(ctx).Create(ctx, "users", func(table *db.Blueprint) {
+	err := schema.Create(ctx, "users", func(table *schema.Blueprint) {
 		table.ID()
 		table.String("name")
 		table.String("email").Unique()
@@ -20,7 +20,7 @@ func createUsersTable(ctx context.Context) error {
 		return err
 	}
 
-	return db.Schema(ctx).Create(ctx, "sessions", func(table *db.Blueprint) {
+	return schema.Create(ctx, "sessions", func(table *schema.Blueprint) {
 		table.String("id").Primary()
 		table.BigInteger("user_id").Nullable().Index()
 		table.String("ip_address").Length(45).Nullable()

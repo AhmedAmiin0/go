@@ -3,11 +3,11 @@ package migrations
 import (
 	"context"
 
-	"github.com/laravel/go-framework/db"
+	"github.com/laravel/go-framework/schema"
 )
 
 func createJobsTable(ctx context.Context) error {
-	err := db.Schema(ctx).Create(ctx, "jobs", func(table *db.Blueprint) {
+	err := schema.Create(ctx, "jobs", func(table *schema.Blueprint) {
 		table.ID()
 		table.String("queue").Index()
 		table.LongText("payload")
@@ -20,7 +20,7 @@ func createJobsTable(ctx context.Context) error {
 		return err
 	}
 
-	err = db.Schema(ctx).Create(ctx, "failed_jobs", func(table *db.Blueprint) {
+	err = schema.Create(ctx, "failed_jobs", func(table *schema.Blueprint) {
 		table.ID()
 		table.String("job_id").Length(36).Unique()
 		table.String("connection")
@@ -33,7 +33,7 @@ func createJobsTable(ctx context.Context) error {
 		return err
 	}
 
-	err = db.Schema(ctx).Create(ctx, "job_batches", func(table *db.Blueprint) {
+	err = schema.Create(ctx, "job_batches", func(table *schema.Blueprint) {
 		table.String("id").Length(36).Primary()
 		table.String("name").Nullable()
 		table.Integer("total_jobs")
@@ -48,7 +48,7 @@ func createJobsTable(ctx context.Context) error {
 		return err
 	}
 
-	return db.Schema(ctx).Create(ctx, "job_batch_jobs", func(table *db.Blueprint) {
+	return schema.Create(ctx, "job_batch_jobs", func(table *schema.Blueprint) {
 		table.String("batch_id").Length(36)
 		table.String("job_id").Length(36)
 		table.String("status").Length(16)

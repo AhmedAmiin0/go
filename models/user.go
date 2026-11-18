@@ -1,8 +1,10 @@
 package models
 
 import (
+	"context"
 	"time"
 
+	"github.com/laravel/go-framework/auth"
 	"github.com/laravel/go-framework/feature"
 	"github.com/laravel/go-framework/mail"
 )
@@ -24,4 +26,10 @@ func (u *User) FeatureScope() string {
 
 func (u User) MailAddress() mail.Address {
 	return mail.Address{Name: u.Name, Email: u.Email}
+}
+
+// CurrentUser returns the logged-in user, or nil for a guest. In a job or a
+// command, it returns the user that auth.WithUser logged in.
+func CurrentUser(ctx context.Context) *User {
+	return auth.User[User](ctx)
 }
