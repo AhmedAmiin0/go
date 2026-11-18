@@ -2,7 +2,6 @@ package commands
 
 import (
 	"context"
-	"flag"
 	"math/rand/v2"
 
 	"github.com/laravel/go-framework/console"
@@ -11,9 +10,8 @@ import (
 // Inspire prints an inspiring quote.
 type Inspire struct{}
 
-func (*Inspire) Name() string              { return "inspire" }
-func (*Inspire) Description() string       { return "Display an inspiring quote" }
-func (*Inspire) Flags(flags *flag.FlagSet) {}
+func (*Inspire) Name() string        { return "inspire" }
+func (*Inspire) Description() string { return "Display an inspiring quote" }
 
 func (*Inspire) Run(ctx context.Context, c *console.Console) error {
 	c.Line(quotes[rand.IntN(len(quotes))])
