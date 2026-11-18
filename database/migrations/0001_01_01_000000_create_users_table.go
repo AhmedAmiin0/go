@@ -7,7 +7,7 @@ import (
 )
 
 func createUsersTable(ctx context.Context) error {
-	return db.Schema(ctx).Create(ctx, "users", func(table *db.Blueprint) {
+	err := db.Schema(ctx).Create(ctx, "users", func(table *db.Blueprint) {
 		table.ID()
 		table.String("name")
 		table.String("email").Unique()
@@ -15,5 +15,17 @@ func createUsersTable(ctx context.Context) error {
 		table.String("password")
 		table.RememberToken()
 		table.Timestamps()
+	})
+	if err != nil {
+		return err
+	}
+
+	return db.Schema(ctx).Create(ctx, "sessions", func(table *db.Blueprint) {
+		table.String("id").Primary()
+		table.BigInteger("user_id").Nullable().Index()
+		table.String("ip_address").Length(45).Nullable()
+		table.Text("user_agent").Nullable()
+		table.LongText("payload")
+		table.Integer("last_activity").Index()
 	})
 }
