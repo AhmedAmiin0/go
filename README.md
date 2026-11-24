@@ -19,7 +19,7 @@ Laravel is built on Go's `net/http` package, so the handlers and middleware that
 
 ## Getting started
 
-Install Go 1.27 or later and Node.js 22.18 or later. For now, the skeleton depends on the framework through a sibling path. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together, then run these commands from this directory:
+Install Go 1.27 or later and Node.js 22.18 or later. For now, the skeleton depends on the framework through a sibling path, so clone [`laravel/go-framework`](https://github.com/laravel/go-framework) next to this repository, then run these commands from this directory:
 
 ```bash
 go run . key:generate
