@@ -12,7 +12,6 @@ import (
 	"app/commands"
 	"app/database/migrations"
 	"app/database/seeders"
-	"app/features"
 	"app/jobs"
 	"app/listeners"
 	"app/models"
@@ -37,7 +36,6 @@ func Options() laravel.Options {
 		Commands:   commands.All,
 		Schedule:   commands.Schedule,
 		Listeners:  listeners.All,
-		Features:   features.All,
 		Jobs:       jobs.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
@@ -51,7 +49,7 @@ func Options() laravel.Options {
 
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
-		"name":      config.From(r).App.Name,
-		"auth.user": models.CurrentUser(r),
+		"name":   config.From(r).App.Name,
+		"status": r.Session().Get("status"),
 	}, nil
 }

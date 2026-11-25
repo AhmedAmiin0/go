@@ -1,5 +1,25 @@
 package seeders
 
-import laravel "github.com/laravel/go-framework"
+import (
+	"context"
 
-var All = []laravel.Seeder{}
+	laravel "github.com/laravel/go-framework"
+
+	"app/database/factories"
+	"app/models"
+)
+
+var All = []laravel.Seeder{
+	{Name: "database", Run: database},
+}
+
+func database(ctx context.Context) error {
+	// _, err := factories.User.CreateMany(ctx, 10)
+
+	_, err := factories.User.Create(ctx, func(user *models.User) {
+		user.Name = "Test User"
+		user.Email = "test@example.com"
+	})
+
+	return err
+}

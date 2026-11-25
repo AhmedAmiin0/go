@@ -5,8 +5,6 @@ import (
 	"time"
 
 	"github.com/laravel/go-framework/auth"
-	"github.com/laravel/go-framework/feature"
-	"github.com/laravel/go-framework/mail"
 )
 
 type User struct {
@@ -18,14 +16,6 @@ type User struct {
 	RememberToken   *string    `json:"-"`
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
-}
-
-func (u *User) FeatureScope() string {
-	return feature.KeyOf("User", u.ID)
-}
-
-func (u User) MailAddress() mail.Address {
-	return mail.Address{Name: u.Name, Email: u.Email}
 }
 
 // CurrentUser returns the logged-in user, or nil for a guest. In a job or a
