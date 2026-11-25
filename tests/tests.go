@@ -10,7 +10,7 @@ import (
 
 // New builds the application for a test, with a database of its own that
 // the application's migrations built. Each of with changes the application,
-// such as laraveltest.FakeDisk.
+// such as laraveltest.FakeDisk("public").
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 	with = append([]laraveltest.Option{laraveltest.RefreshDatabase}, with...)
 
