@@ -2,44 +2,33 @@
 
 ## About Laravel
 
-Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from, set up with [Inertia](../go-framework/docs/inertia.md), React, TypeScript, Tailwind, and [Vite Plus](https://viteplus.dev/).
+Laravel for Go is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-Laravel handles the work that most web applications share, such as:
+- [Simple, fast routing engine](https://github.com/laravel/go-framework/blob/0.x/docs/routing.md).
+- Multiple back-ends for [session](https://github.com/laravel/go-framework/blob/0.x/docs/session.md) and [cache](https://github.com/laravel/go-framework/blob/0.x/docs/cache.md) storage.
+- Expressive, intuitive [database ORM](https://github.com/laravel/go-framework/blob/0.x/docs/models.md).
+- Database agnostic [schema migrations](https://github.com/laravel/go-framework/blob/0.x/docs/migrations.md).
+- [Robust background job processing](https://github.com/laravel/go-framework/blob/0.x/docs/queues.md).
+- [Real-time event broadcasting](https://github.com/laravel/go-framework/blob/0.x/docs/broadcasting.md).
 
-- [Routing](../go-framework/docs/routing.md) to handlers that return a response, with [middleware](../go-framework/docs/middleware.md) for routes and groups.
-- [Requests](../go-framework/docs/requests.md) that read a query string, a form, a JSON body, and uploaded files through one set of methods.
-- [Sessions](../go-framework/docs/session.md) and [encrypted cookies](../go-framework/docs/cookies.md), with [CSRF protection](../go-framework/docs/csrf.md).
-- [Signed URLs](../go-framework/docs/urls.md#signed-urls) for links that must work without signing in.
-- [Error pages](../go-framework/docs/errors.md) and [structured logs](../go-framework/docs/logging.md) with a request ID on every line.
-- A [database layer](../go-framework/docs/database.md) with a [query builder](../go-framework/docs/queries.md), [models](../go-framework/docs/models.md), [migrations](../go-framework/docs/migrations.md), [seeders](../go-framework/docs/seeding.md), and [model factories](../go-framework/docs/factories.md), plus a [cache](../go-framework/docs/cache.md), [rate limiting](../go-framework/docs/rate-limiting.md), and [queues](../go-framework/docs/queues.md).
-- [Validation](../go-framework/docs/validation.md) with Laravel's rules and messages, and [Inertia pages](../go-framework/docs/inertia.md) with server-side rendering.
-- A [test client](../go-framework/docs/testing.md) that sends requests through your whole application without a server.
-
-Laravel is built on Go's `net/http` package, so the handlers and middleware that other Go libraries provide work in your application.
-
-## Getting started
-
-Install Go 1.27 or later and Node.js 22.18 or later. For now, the skeleton depends on the framework through a sibling path, so clone [`laravel/go-framework`](https://github.com/laravel/go-framework) next to this repository, then run these commands from this directory:
-
-```bash
-go run . key:generate
-go run . migrate
-npm install
-npm run dev
-```
-
-`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. The application uses PostgreSQL: `migrate` creates the `laravel` database that `DATABASE_URL` names, if you agree, and runs the migrations in `database/migrations`. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server and a [queue worker](../go-framework/docs/queues.md#running-the-worker) alongside your application, restarts them when a `.go` file or `.env` changes, regenerates your [views](../go-framework/docs/views.md) in `resources/views` as you save them, and reloads the page in your browser. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
-
-Run the tests with Go's test runner. Each test runs against a copy of a test database, `laravel_test_1`, `laravel_test_2`, and so on, which the tests create when they're missing and rebuild from your migrations when your code changes, so PostgreSQL must be running:
-
-```bash
-go test ./...
-```
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
 ## Learning Laravel
 
-The [Laravel documentation](../go-framework/docs/README.md) covers each part of the framework, with examples from real applications. If you're new to Laravel, start with [Installation](../go-framework/docs/installation.md) and [Directory structure](../go-framework/docs/structure.md), then build your first pages with [Routing](../go-framework/docs/routing.md) and [Handlers](../go-framework/docs/handlers.md).
+Laravel for Go has extensive and thorough [documentation](https://github.com/laravel/go-framework/blob/0.x/docs/documentation.md), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://github.com/laravel/go-framework/blob/0.x/docs/installation.md).
 
 ## Contributing
 
-Thank you for considering contributing to Laravel! You can find the contribution guide in the [Laravel documentation](https://laravel.com/docs/contributions).
+Thank you for considering contributing to the Laravel for Go framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
