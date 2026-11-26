@@ -4,22 +4,22 @@
 
 Laravel for Go is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://github.com/laravel/go-framework/blob/0.x/docs/routing.md).
-- Multiple back-ends for [session](https://github.com/laravel/go-framework/blob/0.x/docs/session.md) and [cache](https://github.com/laravel/go-framework/blob/0.x/docs/cache.md) storage.
-- Expressive, intuitive [database ORM](https://github.com/laravel/go-framework/blob/0.x/docs/models.md).
-- Database agnostic [schema migrations](https://github.com/laravel/go-framework/blob/0.x/docs/migrations.md).
-- [Robust background job processing](https://github.com/laravel/go-framework/blob/0.x/docs/queues.md).
-- [Real-time event broadcasting](https://github.com/laravel/go-framework/blob/0.x/docs/broadcasting.md).
+- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
+- Expressive [request validation](https://laravel.com/go/docs/validation).
+- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
+- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
+- [Robust background job processing](https://laravel.com/go/docs/queues).
+- [Concurrent task management](https://laravel.com/go/docs/tasks).
+- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
+- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
+- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
 ## Learning Laravel
 
-Laravel for Go has extensive and thorough [documentation](https://github.com/laravel/go-framework/blob/0.x/docs/documentation.md), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://github.com/laravel/go-framework/blob/0.x/docs/installation.md).
-
-## Contributing
-
-Thank you for considering contributing to the Laravel for Go framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
 
 ## Code of Conduct
 
