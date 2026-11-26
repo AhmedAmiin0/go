@@ -22,21 +22,12 @@ import (
 
 func Options() laravel.Options {
 	return laravel.Options{
-		Services: laravel.BuildServices(services.New),
-		Views:    resources.Views,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
-		Drivers:    []db.Driver{postgres.Driver},
-		Migrations: migrations.All,
-		Seeders:    seeders.All,
-		Commands:   commands.All,
-		Schedule:   commands.Schedule,
-		Listeners:  listeners.All,
-		Jobs:       jobs.All,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(inertia.Middleware{
@@ -44,6 +35,18 @@ func Options() laravel.Options {
 				ErrorPage: "Error",
 			})
 		},
+		Views: resources.Views,
+
+		Drivers:    []db.Driver{postgres.Driver},
+		Migrations: migrations.All,
+		Seeders:    seeders.All,
+
+		Commands:  commands.All,
+		Schedule:  commands.Schedule,
+		Listeners: listeners.All,
+		Jobs:      jobs.All,
+
+		Services: laravel.BuildServices(services.New),
 	}
 }
 
