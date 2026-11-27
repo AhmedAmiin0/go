@@ -1,0 +1,137 @@
+---
+name: writing-laravel-go-apps
+description: Builds and refactors Laravel for Go application code using the installed framework's Markdown documentation, resource-oriented handlers, and idiomatic Laravel for Go patterns. Use when adding features, routes, handlers, models, migrations, validation, jobs, mail, events, scheduling, or any backend application code.
+---
+
+# Writing Laravel for Go Applications
+
+## 1. Consult the Installed Framework Docs
+
+The `go.laravel.com` module bundles the complete Markdown documentation for the exact version this application depends on. Always check the relevant guide before using or changing a framework API—never guess from Laravel PHP or other Go frameworks.
+
+Locate the docs directory for this project:
+
+```sh
+.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh
+```
+
+Start with `<docs>/documentation.md` for the full table of contents, or open the guide you need directly:
+
+| Topic | Guide |
+| --- | --- |
+| App layout, config, services, context | `structure.md`, `configuration.md`, `services.md`, `context.md` |
+| Routing, handlers, middleware, requests, responses | `routing.md`, `handlers.md`, `middleware.md`, `requests.md`, `responses.md`, `urls.md` |
+| Validation & errors | `validation.md`, `errors.md` |
+| Models, relationships, factories, queries, migrations | `models.md`, `model-relationships.md`, `factories.md`, `queries.md`, `migrations.md`, `pagination.md` |
+| Auth, authorization, verification, passwords | `authentication.md`, `authorization.md`, `verification.md`, `passwords.md` |
+| Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
+| Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
+| Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
+| Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
+| Testing | `testing.md` |
+
+## 2. Code Philosophy & File Organization
+
+Write idiomatic Go guided by Laravel's emphasis on clarity and developer ergonomics:
+
+- Before writing code, check sibling files (nearby handlers, models, tests) and follow the application's established patterns rather than introducing a second way to do the same job.
+- Name functions, types, and variables expressively in the language of the domain (`Published`, `SendWelcomeEmail`, `IsExpired`) rather than generic or abbreviated names (`Process`, `HandleData`, `Mgr`).
+- Keep handlers and methods short enough to grasp at a glance. Extract a well-named helper function or method when it gives a clear name to a distinct step or removes awkward nesting.
+- Prefer direct model queries, concrete types, and straightforward control flow (early returns, explicit error checks) over speculative abstractions. Don't introduce repository interfaces, manager wrappers, or extra layers unless there is a real, immediate need.
+- Use comments sparingly—almost never. Let clear names and small functions explain the code; never write comments that narrate what a block does, and add one only for a genuinely non-obvious *why* (such as an external API quirk or subtle invariant).
+- Be disciplined about creating new folders and files—Go doesn't require one type per file:
+  - Keep a model's authorization abilities right in the model's file (e.g., `models/post.go`) unless the project already uses a separate `policies/` package, and keep factories in `database/factories/`.
+  - Group related events by domain in a single file; if an app only has a handful of events or listeners, keeping them in one `events` or `listeners` file is completely fine. Split into domain files only when a file actually grows large.
+  - Stick to the skeleton's directory structure and organize neatly by domain; don't create unsolicited documentation files.
+
+## 3. Resource-Oriented, Lean Handlers
+
+Organize `handlers/` by resource package, keeping each package focused on standard CRUD actions (whether routes are registered individually or in groups):
+
+- `Index` — list resources
+- `Create` — show creation form
+- `Store` — validate and create a resource
+- `Show` — display a single resource
+- `Edit` — show edit form
+- `Update` — validate and update a resource
+- `Destroy` — delete a resource
+
+### Extract Sub-Resources Instead of Custom Verbs
+
+When an operation doesn't fit those seven actions, introduce a new resource package instead of adding custom verbs like `Publish`, `Archive`, or `Resend` to an existing handler package:
+
+- Publishing a post → `handlers/publishedposts/publishedposts.go` (`Store`, `Destroy`)
+- Archiving a project → `handlers/projectarchives/projectarchives.go` (`Store`, `Destroy`)
+- Resending an invitation → `handlers/invitationresends/invitationresends.go` (`Store`)
+- Exporting an invoice → `handlers/invoiceexports/invoiceexports.go` (`Store`, `Show`)
+
+This keeps every handler package small, predictable, and easy to navigate.
+
+### Keep Handlers Thin
+
+A handler should read like a short summary of the HTTP exchange:
+
+1. Read and validate input (`validation.Validate[NewPost](r)`, `model.FromRoute[models.Post](r, "post")`, `models.CurrentUser(r)`).
+2. Authorize via policies (`auth.Authorize(r, ...)`).
+3. Perform the action—a model operation, a focused domain function/service via `services.From(r)`, or dispatching a job/event/mail.
+4. Return the response—`inertia.Render(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
+
+Push multi-step orchestration, external API calls, and slow side effects into jobs (`jobs/`), services (`services/`), or focused domain functions rather than growing handler bodies.
+
+```go
+package posts
+
+import (
+	"go.laravel.com/inertia"
+	"go.laravel.com/model"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	"app/models"
+)
+
+type NewPost struct {
+	Title string `json:"title"`
+	Body  string `json:"body"`
+}
+
+func (NewPost) Rules() validation.Rules {
+	return validation.Rules{
+		"title": {rule.Required, rule.Max(255)},
+		"body":  {rule.Required},
+	}
+}
+
+func Index(r *web.Request) *web.Response {
+	posts, err := model.Query[models.Post]().Latest("created_at").Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Posts/Index", inertia.Props{"posts": posts})
+}
+
+func Show(r *web.Request) *web.Response {
+	post, err := model.FromRoute[models.Post](r, "post")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Posts/Show", inertia.Props{"post": post})
+}
+```
+
+## 4. Organizing Scheduled Work & Background Jobs
+
+Keep scheduled task callbacks thin: point the scheduler in `commands/` at a job or a plain function/service method so the underlying logic can be invoked and tested directly without going through the scheduler.
+
+## 5. Queries, Security & Framework Idioms
+
+- Eager load relationships when displaying lists, use relationship counts (`WithCount`) instead of loading full relations just to count them, chunk large datasets, and always pair pagination with a deterministic `OrderBy` (including a unique tie-breaker like `id` when needed).
+- Authentication is not authorization, and validation is not authorization—explicitly authorize protected actions via policies (prefer `404` over `403` when cross-tenant isolation shouldn't reveal whether a record exists). Never interpolate untrusted input into raw SQL (always bind parameters and allow-list user-chosen sort columns), and read environment variables in `services.New` / config rather than scattering env reads in handlers.
+- Pass `context.Context` first to functions that do I/O or read the application scope. From handlers, pass `r` (which implements `context.Context`) rather than `*web.Request` into models, queries, and services.
+- Handlers return `*web.Response` and fail with `web.Fail(err)` or `web.Abort(status)`. Code below handlers returns errors wrapped with `fmt.Errorf("...: %w", err)`.
+- Always read the current time via `date.Now(ctx)` (not `time.Now()`) so tests can control time with `client.Travel(...)`.
+- Add `json` tags on decoded structs (`encoding/json/v2` uses exact field matching).
+- Wire routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services explicitly in `bootstrap/app.go` and `services/services.go`.
