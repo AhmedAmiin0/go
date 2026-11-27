@@ -16,11 +16,15 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-go-apps/scripts
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
 - `bootstrap/app.go` — `inertia.Middleware` configuration, shared props (`share`), and error page.
 
+Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Keep types used by only one page in the page file.
+
 ## Backend-to-Frontend Conventions
 
 - Render pages from `web` routes using `inertia.Render("Resource/Page", inertia.Props{...})`. Inertia routes must run `inertia.Middleware` (registered on the `web` middleware group in `bootstrap/app.go`).
 - Pass only the props the page needs—avoid exposing sensitive fields (mark secret model fields with `json:"-"`).
-- Use the `Share` function on `inertia.Middleware` in `bootstrap/app.go` for data needed on every page (authenticated user summary, app name, flash messages).
+- Use the `Share` function on `inertia.Middleware` in `bootstrap/app.go` for shared props, such as an authenticated user summary or the app name.
+- For a one-time message after a form submission, call `inertia.Flash` before returning the redirect. Read the message from `usePage().flash` and check its type before rendering it, for example with `typeof toast === 'string'`.
+- The starter's `props.status` comes from session flash, such as a notice set with `With` on an expired-page redirect. See `inertia.md#expired-pages` in the installed docs for that pattern.
 - Return `web.Redirect(...)` or `web.RedirectRoute(...)` after `POST`/`PUT`/`PATCH`/`DELETE` handlers so Inertia follows the redirect cleanly. Validation errors automatically redirect back with errors attached to the form.
 
 ## React, Inertia v3 & Tailwind v4 Conventions
