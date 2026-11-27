@@ -8,10 +8,6 @@ import (
 	"app/bootstrap"
 )
 
-// New builds the application for a test, reading .env.testing or .env with the
-// testing overrides below and a database of its own that the application's
-// migrations built. Each of with changes the application, such as
-// laraveltest.Env or laraveltest.FakeDisk("public").
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 	with = append([]laraveltest.Option{
 		laraveltest.Env(map[string]string{

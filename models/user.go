@@ -18,8 +18,6 @@ type User struct {
 	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
-// CurrentUser returns the logged-in user, or nil for a guest. In a job or a
-// command, it returns the user that auth.WithUser logged in.
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
 }
