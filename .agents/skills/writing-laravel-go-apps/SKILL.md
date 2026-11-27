@@ -60,14 +60,14 @@ Organize `handlers/` by resource package, keeping each package focused on standa
 
 ### Extract Sub-Resources Instead of Custom Verbs
 
-When an operation doesn't fit those seven actions, introduce a new resource package instead of adding custom verbs like `Publish`, `Archive`, or `Resend` to an existing handler package:
+When an operation doesn't fit those seven actions, introduce a new resource package under `handlers/` instead of adding custom verbs like `Publish`, `Archive`, or `Resend` to an existing handler package. Follow Go's package naming convention: keep names all-lowercase with no underscores or mixed case, and prefer a shorter domain noun when it is unambiguous across the app (for example, `handlers/exports` when there is only one kind of export):
 
 - Publishing a post → `handlers/publishedposts/publishedposts.go` (`Store`, `Destroy`)
 - Archiving a project → `handlers/projectarchives/projectarchives.go` (`Store`, `Destroy`)
 - Resending an invitation → `handlers/invitationresends/invitationresends.go` (`Store`)
 - Exporting an invoice → `handlers/invoiceexports/invoiceexports.go` (`Store`, `Show`)
 
-This keeps every handler package small, predictable, and easy to navigate.
+Keeping these packages flat under `handlers/` avoids import collisions and aliasing in `routes/web.go`, and keeps every handler package small, predictable, and easy to navigate.
 
 ### Keep Handlers Thin
 
