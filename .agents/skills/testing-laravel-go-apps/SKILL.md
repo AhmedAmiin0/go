@@ -36,6 +36,7 @@ import (
 	"net/url"
 	"testing"
 
+	"go.laravel.com/db"
 	"go.laravel.com/mail"
 	"go.laravel.com/mailtest"
 	"go.laravel.com/queuetest"
@@ -59,7 +60,7 @@ func TestUsersCanCreateAPost(t *testing.T) {
 		}).
 		AssertRedirect("/posts")
 
-	client.AssertDatabaseHas("posts", map[string]any{
+	client.AssertDatabaseHas("posts", db.Values{
 		"user_id": user.ID,
 		"title":   "Hello World",
 	})
@@ -82,7 +83,14 @@ func TestUsersCanCreateAPost(t *testing.T) {
 - Inertia assertions: `.AssertInertia("Posts/Index").AssertProp("posts", ...)` (see `docs/inertia.md#testing-pages`).
 - Database assertions: `client.AssertDatabaseHas`, `AssertDatabaseMissing`, `AssertDatabaseCount`, `AssertModelExists`, `AssertModelMissing`, or query the model with `client.Context()`.
 
-## 2. Faking Subsystems
+## 2. Database, Factories & Seeders
+
+- Always keep `laraveltest.RefreshDatabase` enabled in `tests/tests.go`. Every test runs in a rolled-back transaction on an isolated database copy, so never write manual table-cleanup code or create tables inside tests (define schema changes in migrations).
+- Never hardcode auto-increment IDs like `1` in assertions—transaction rollbacks do not reset database sequences, so always reference the created model's actual `ID`.
+- Create per-test records inline using factories and named states (e.g., `client.Create(factories.User)`, `client.CreateMany(3, factories.Post.For("user", user))`) so each test clearly shows the data it depends on. Add a factory in `database/factories/` whenever you add a new model.
+- Use `client.Seed("posts")` only when a test needs a larger fixture graph, and use `laraveltest.SeedOnce("roles")` beside `RefreshDatabase` in `tests/tests.go` when almost every test needs shared baseline reference data.
+
+## 3. Faking Subsystems
 
 Pass `client` to each fake's `New` before sending requests. An application holds one fake of each kind, so keep the handle returned by the first call.
 
@@ -102,7 +110,7 @@ Pass `client` to each fake's `New` before sending requests. An application holds
 
 For custom application services, replace the field on `services.From(client.Context())` before sending requests.
 
-## 3. Testing Jobs, Listeners, and Scheduled Code Directly
+## 4. Testing Jobs, Listeners, and Scheduled Code Directly
 
 Keep job, listener, and scheduled-task tests in their own focused test files under `tests/feature/` (e.g., `process_post_job_test.go`).
 
