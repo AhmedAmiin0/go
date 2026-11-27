@@ -103,12 +103,10 @@ Pass `client` to each fake's `New` before sending requests. An application holds
 | HTTP client | `http := httpclienttest.New(client)` |
 | Broadcasting | `broadcasts := broadcasttest.New(client)` |
 | Processes | `processes := processtest.New(client)` |
-| Slack | `slack := slacktest.New(client)` |
-| SMS | `sms := smstest.New(client)` |
 | File storage | `tests.New(t, laraveltest.FakeDisk("public"))` |
 | Feature flags | `feature.Fake(client.Context(), features.NewAPI, true)` |
 
-For custom application services, replace the field on `services.From(client.Context())` before sending requests.
+Prefer faking notifications as a whole (`notificationtest.New(client)`) rather than faking individual delivery channels like Slack or SMS separately. For custom application services, replace the field on `services.From(client.Context())` before sending requests.
 
 ## 4. Testing Jobs, Listeners, and Scheduled Code Directly
 
